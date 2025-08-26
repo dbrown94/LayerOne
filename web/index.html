@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title id="docTitle">Menu</title>
+
+  <!-- Brand font -->
+  <link href="https://fonts.cdnfonts.com/css/robtronika" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body class="theme-dark">
+  <!-- Free week banner -->
+  <div id="trialBanner" class="banner">
+    Enjoy a free week of all features!
+  </div>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="brand">
+      <!-- LOGO only -->
+      <img id="logo" alt="Venue logo" class="logo" src="../images/bob's fish.PNG" />
+      <div class="brand-text">
+        <h1 id="venueName" class="venue-name"></h1>
+        <span id="venueKind" class="chip">Restaurant</span>
+      </div>
+    </div>
+
+    <a id="callBtn" class="btn" href="tel:6155551234">
+      <i class="fa-solid fa-phone icon icon-phone"></i>
+      Call
+    </a>
+  </header>
+
+  <!-- Main -->
+  <main class="wrap panel">
+    <div class="cards">
+      <!-- Ordering -->
+      <section id="secOrdering" class="card imp-1">
+        <h2>
+          <i class="fa-solid fa-bag-shopping icon icon-bag"></i>
+          Order Ahead (Pickup)
+        </h2>
+        <div class="ordering">
+          <p>Skip the line. Place a pre-order for pickup.</p>
+          <button id="orderBtn" class="btn btn-primary">
+            <i class="fa-solid fa-cart-plus icon icon-cart"></i>
+            Start Order
+          </button>
+        </div>
+      </section>
+
+      <!-- (Menu preview section intentionally removed) -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button id="shareBtn" class="btn">
+      <i class="fa-regular fa-share-from-square icon icon-share"></i>
+      Share Menu
+    </button>
+  </footer>
+
+  <!-- ORDER OVERLAY -->
+  <div id="orderOverlay" class="overlay hidden" aria-hidden="true">
+    <aside class="sheet">
+      <header class="sheet-head">
+        <h2><i class="fa-solid fa-cart-shopping icon icon-cart"></i> Build Your Order</h2>
+        <button id="orderClose" class="icon-btn" aria-label="Close">
+          <i class="fa-solid fa-xmark icon icon-x"></i>
+        </button>
+      </header>
+
+      <div class="sheet-body">
+        <!-- Items -->
+        <div class="sheet-menu">
+          <div id="orderItems" class="order-items"></div>
+        </div>
+
+        <!-- Cart -->
+        <div class="sheet-cart">
+          <div class="cart-head">
+            <i class="fa-solid fa-receipt icon icon-receipt"></i>
+            <strong>Cart</strong>
+          </div>
+          <div id="cartList" class="cart-list"></div>
+
+          <div class="cart-foot">
+            <!-- ▼ NEW: adjustable pickup time -->
+            <div class="pickup-block">
+              <label for="pickupInput"><strong>Pickup time</strong></label>
+              <input id="pickupInput" type="datetime-local" />
+              <div class="pickup-chips" id="pickupChips">
+                <button type="button" class="chip-mini" data-min="15">+15m</button>
+                <button type="button" class="chip-mini" data-min="30">+30m</button>
+                <button type="button" class="chip-mini" data-min="45">+45m</button>
+                <button type="button" class="chip-mini" data-min="60">+60m</button>
+              </div>
+            </div>
+            <!-- ▲ NEW: adjustable pickup time -->
+
+            <div class="row">
+              <span>Subtotal</span>
+              <strong id="cartSubtotal">$0.00</strong>
+            </div>
+            <div class="muted">Tax & fees added at checkout</div>
+            <button id="checkoutBtn" class="btn btn-primary">
+              <i class="fa-solid fa-credit-card icon icon-credit"></i>
+              Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
